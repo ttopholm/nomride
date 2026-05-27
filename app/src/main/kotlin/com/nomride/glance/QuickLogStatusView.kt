@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.action.clickable
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Spacer
@@ -34,7 +35,7 @@ fun QuickLogStatusView(
         ((System.currentTimeMillis() - lastIntakeTimestampMs) / 60_000).toInt()
     } else -1
 
-    DataFieldContainer {
+    DataFieldContainer(modifier = GlanceModifier.clickable(openQuickLogAction())) {
         when (layoutSize) {
             LayoutSize.SMALL -> {
                 ValueText(

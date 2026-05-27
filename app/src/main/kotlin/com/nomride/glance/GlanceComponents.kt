@@ -1,5 +1,7 @@
 package com.nomride.glance
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -7,6 +9,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
+import androidx.glance.action.Action
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -25,9 +30,11 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import com.nomride.ui.QuickLogActivity
 
 @Composable
 fun DataFieldContainer(
+    modifier: GlanceModifier = GlanceModifier,
     content: @Composable () -> Unit,
 ) {
     Box(
@@ -35,7 +42,8 @@ fun DataFieldContainer(
             .fillMaxSize()
             .cornerRadius(8.dp)
             .background(GlanceColors.Background)
-            .padding(4.dp),
+            .padding(4.dp)
+            .then(modifier),
         contentAlignment = Alignment.Center,
     ) {
         content()
@@ -45,6 +53,7 @@ fun DataFieldContainer(
 @Composable
 fun ColoredFieldContainer(
     bgColor: Color,
+    modifier: GlanceModifier = GlanceModifier,
     content: @Composable () -> Unit,
 ) {
     Box(
@@ -52,11 +61,31 @@ fun ColoredFieldContainer(
             .fillMaxSize()
             .cornerRadius(8.dp)
             .background(bgColor)
-            .padding(4.dp),
+            .padding(4.dp)
+            .then(modifier),
         contentAlignment = Alignment.Center,
     ) {
         content()
     }
+}
+
+/**
+ * Tapping a NomRide graphical field opens the quick-log screen, mirroring the
+ * "log-food"/"log-water" bonus actions. This is the on-screen alternative to the
+ * SRAM AXS bonus buttons, so quick logging works without AXS controllers.
+ */
+@Composable
+fun openQuickLogAction(water: Boolean = false): Action {
+    val context = LocalContext.current
+    val intent = Intent(context, QuickLogActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    if (water) {
+        // Distinct data uri so the water PendingIntent isn't treated as equal to
+        // the food one (Intent.filterEquals ignores extras).
+        intent.data = Uri.parse("nomride://quicklog/water")
+        intent.putExtra("mode", "water")
+    }
+    return actionStartActivity(intent)
 }
 
 @Composable

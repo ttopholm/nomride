@@ -36,6 +36,8 @@ NomRide provides 6 data fields for your Karoo ride screens. Three of them (Carb 
 
 ### Graphical Fields
 
+> **Tap to log:** tapping a graphical field on your ride screen opens the quick-log screen — Carb Balance and Quick Log open food logging, Hydration opens water logging. This is the on-screen alternative to the SRAM AXS bonus buttons, so quick logging works without AXS controllers.
+
 #### Carb Balance
 Color-coded background based on balance level (green → dark green → yellow → orange → red). Shows balance value, burned/eaten totals, burn rate, and time since last food depending on available space.
 
